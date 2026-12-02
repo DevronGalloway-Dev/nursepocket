@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f4f8f9" />
+  <title>NursePocket — Home Health LPN Clinical Companion</title>
+</head>
+<body>
+  <header class="app-header">
+    <h1>🩺 NursePocket</h1>
+    <p class="subtitle">Home Health LPN Companion • Clinical Calculators • Labs &amp; Vitals</p>
+    <div style="margin-top:0.45rem;">
+      <button type="button" id="wake-lock-btn" class="btn-secondary" style="width:100%;">☀️ Keep Screen Awake: OFF</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="calc">🧮 Calculators</button>
+    <button type="button" class="tab-btn" data-tab="labs">🧪 Lab Ranges</button>
+    <button type="button" class="tab-btn" data-tab="vitals">💓 Vitals &amp; Flags</button>
+  </nav>
+
+<main id="app-content">
+    <!-- TAB 1: CLINICAL CALCULATORS -->
+    <section id="calc-view" class="view-section">
+      <!-- 1. Liquid / Tablet Dosage Calculator -->
+      <div class="card">
+        <h2>💊 Ordered Dosage Calculator (D / H &times; V)</h2>
+        <div class="grid-2">
+          <label>Desired Dose (mg/mcg)
+            <input type="number" id="dose-desired" step="any" min="0" value="500" />
+          </label>
+          <label>Available Dose (on hand)
+            <input type="number" id="dose-have" step="any" min="0" value="250" />
+          </label>
+          <label style="grid-column: 1 / -1;">Volume / Form (mL or tabs)
+            <input type="number" id="dose-vol" step="any" min="0" value="5" />
+          </label>
+        </div>
+        <div id="dose-result" class="result-box">Administer: <strong>10 mL (or tabs)</strong></div>
+      </div>
+
+      <!-- 2. Weight-Based Dosage (lbs / kg) -->
+      <div class="card">
+        <h2>⚖️ Weight-Based Dosage (mg/kg)</h2>
+        <div class="grid-2">
+          <label>Patient Weight
+            <input type="number" id="wt-val" step="0.1" min="0" value="154" />
+          </label>
+          <label>Unit
+            <select id="wt-unit">
+              <option value="lbs" selected>Pounds (lbs)</option>
+              <option value="kg">Kilograms (kg)</option>
+            </select>
+          </label>
+          <label style="grid-column: 1 / -1;">Ordered Dose (mg/kg)
+            <input type="number" id="wt-mgkg" step="any" min="0" value="10" />
+          </label>
+        </div>
+        <div id="wt-result" class="result-box">Weight: <strong>69.9 kg</strong> &nbsp;|&nbsp; Total Dose: <strong>698.53 mg</strong></div>
+      </div>
+
+      <!-- 3. IV Drip Rate (gtt/min & mL/hr) -->
+      <div class="card">
+        <h2>💧 IV Drip &amp; Pump Rate</h2>
+        <div class="grid-2">
+          <label>Total Volume (mL)
+            <input type="number" id="iv-vol" min="0" value="500" />
+          </label>
+          <label>Infusion Time (minutes)
+            <input type="number" id="iv-min" min="1" value="120" />
+          </label>
+          <label style="grid-column: 1 / -1;">Tubing Drop Factor (gtt/mL)
+            <select id="iv-factor">
+              <option value="10">10 gtt/mL (Macrodrip)</option>
+              <option value="15">15 gtt/mL (Macrodrip)</option>
+              <option value="20" selected>20 gtt/mL (Standard Macro)</option>
+              <option value="60">60 gtt/mL (Microdrip)</option>
+            </select>
+          </label>
+        </div>
+        <div id="iv-result" class="result-box">Gravity: <strong>83 gtt/min</strong> &nbsp;|&nbsp; Pump: <strong>250 mL/hr</strong></div>
+      </div>
+
+      <!-- 4. PHI-Free Visit Intake & Output (I&O) -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+          <h2 style="margin:0;">🥤 Visit Intake &amp; Output (mL)</h2>
+          <button type="button" id="io-wipe-btn" class="btn-danger" style="min-height:40px; padding:0.4rem 0.7rem; font-size:0.82rem;">End-of-Visit Wipe</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:0.65rem;">
+          <button type="button" class="io-quick" data-type="intake" data-label="Water / Drink (8 oz)" data-ml="240">+ 8 oz Cup (240 mL)</button>
+          <button type="button" class="io-quick" data-type="intake" data-label="Ice Chips / Sip (4 oz)" data-ml="120">+ 4 oz Sip (120 mL)</button>
+          <button type="button" class="io-quick" data-type="output" data-label="Urine Output" data-ml="300">- Urine (300 mL)</button>
+          <button type="button" class="io-quick" data-type="output" data-label="Emesis / Drain" data-ml="100">- Drain/Other (100 mL)</button>
+        </div>
+        <form id="io-custom-form" class="grid-2">
+          <select id="io-type">
+            <option value="intake">Intake (+ mL)</option>
+            <option value="output">Output (- mL)</option>
+          </select>
+          <input type="number" id="io-ml" min="1" placeholder="Custom mL" required />
+          <button type="submit" class="btn-primary" style="grid-column: 1 / -1;">Log Custom mL</button>
+        </form>
+        <div id="io-summary" class="result-box" style="margin-top:0.75rem;"></div>
+        <ul id="io-list" class="log-list"></ul>
+      </div>
+    </section>
+
+    <!-- TAB 2: NORMAL LAB RANGES -->
+    <section id="labs-view" class="view-section hidden">
+      <div class="card">
+        <h2>🧪 Lab Reference &amp; Critical Values</h2>
+        <input type="search" id="lab-search" placeholder="Search test (e.g., Potassium, INR, WBC, Glucose)..." style="margin-bottom:0.75rem;" />
+        <div id="labs-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VITALS & HOME HEALTH RED FLAGS -->
+    <section id="vitals-view" class="view-section hidden">
+      <div class="card">
+        <h2>💓 Adult Vitals &amp; Home Health Call Triggers</h2>
+        <div id="vitals-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center; font-size:0.78rem; color:#64748b; padding:0.75rem 0;">
+    ⚠️ Educational pocket reference only. Zero PHI stored. Always verify calculations and critical thresholds against agency protocol and prescriber orders.
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
+
+
